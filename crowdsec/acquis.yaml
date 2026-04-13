@@ -1,0 +1,18 @@
+## CrowdSec Log Acquisition Configuration
+## Monitors backend logs for intrusion detection
+
+filenames:
+  - /var/log/nginx/access.log
+  - /var/log/nginx/error.log
+
+labels:
+  type: nginx
+
+---
+# Monitor Docker container stdout logs
+source: docker
+container_name_regexp:
+  - ai-news-backend.*
+  - ai-news-frontend.*
+labels:
+  type: syslog

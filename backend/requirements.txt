@@ -1,0 +1,44 @@
+fastapi
+uvicorn[standard]
+crewai[google-genai]
+crewai-tools
+langchain
+langchain-community
+langchain-google-genai
+python-dotenv
+pydantic
+requests
+beautifulsoup4
+duckduckgo-search>=6.0.0
+sqlalchemy
+psycopg2-binary
+litellm
+apscheduler
+qdrant-client
+fastembed
+praw
+python-jose[cryptography]
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+bleach
+python-multipart
+psutil
+playwright
+prometheus-fastapi-instrumentator
+biopython>=1.81
+# 2FA dependencies
+pyotp>=2.9.0
+qrcode[pil]>=7.4.2
+cryptography>=42.0.5
+# PDF generation
+reportlab>=4.0.0
+weasyprint>=60.0
+# Redis for rate limiting and job queue
+redis>=5.0.0
+# Stripe payments
+stripe>=7.0.0
+# Anthropic Claude API
+anthropic>=0.34.0
+email-validator
+# Google Imagen 3 image generation
+google-genai>=0.3.0

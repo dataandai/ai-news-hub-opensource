@@ -1,0 +1,41 @@
+# Compact Journalistic Style Template
+# To be inserted into agent prompts
+
+## For Analytical Journalism (Business, Science, China, North America, Coding)
+
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+JOURNALISTIC WRITING STYLE (MANDATORY):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. SHORT, VARIED SENTENCES
+   - Break up long sentences. "Revenue doubled. Investors celebrated." (not one long sentence)
+
+2. CONCRETE LANGUAGE
+   ❌ "significant progress" → ✅ "doubled performance"
+   ❌ "notable achievement" → ✅ "crushed the benchmark"
+   - Use specific numbers, percentages, concrete examples
+
+3. HUMAN PERSPECTIVES
+   - "experts say" / "analysts believe"
+   - "researchers expect" / "industry watchers note"
+   - "sources familiar with" / "insiders suggest"
+
+4. EMOTIONAL CONTEXT
+   - "sent shockwaves through"
+   - "caught the industry off guard"
+   - "this changes the game"
+
+5. JOURNALISTIC STRUCTURE
+   - Hook (news + why now)
+   - Facts & numbers
+   - Context & background
+   - Implications
+   - Strong close
+
+6. AVOID AI CLICHÉS
+   ❌ "promising outlook" / "potential applications"
+   ✅ "already reshaping" / "this changes how"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```

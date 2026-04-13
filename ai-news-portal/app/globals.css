@@ -1,0 +1,498 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Theme (Default) */
+    --background: 210 40% 98%;
+    /* Slate 50 */
+    --foreground: 222 47% 11%;
+    /* Slate 900 */
+
+    --card: 0 0% 100%;
+    /* White */
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 180 100% 40%;
+    /* Darker Cyan for Light Mode */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 265 89% 60%;
+    /* Darker Purple */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 142 71% 45%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 180 100% 40%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Deep Space Theme (Dark) */
+    --background: 222 47% 11%;
+    /* Slate 900 */
+    --foreground: 210 40% 98%;
+    /* Slate 50 */
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 180 100% 50%;
+    /* Neon Cyan */
+    --primary-foreground: 222 47.4% 11.2%;
+
+    --secondary: 265 89% 66%;
+    /* Electric Purple */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 142 71% 45%;
+    /* Matrix Green */
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 180 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom Utilities */
+.glass-panel {
+  @apply bg-opacity-30 bg-slate-900 backdrop-blur-lg border border-slate-800/50 shadow-xl;
+}
+
+.neon-glow {
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.text-gradient-primary {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-600;
+}
+
+.text-gradient-secondary {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600;
+}
+
+/* Responsive Typography */
+@layer utilities {
+  .heading-hero {
+    @apply text-3xl md:text-4xl lg:text-5xl font-extrabold;
+  }
+
+  .heading-xl {
+    @apply text-2xl md:text-3xl lg:text-4xl font-bold;
+  }
+
+  .heading-lg {
+    @apply text-xl md:text-2xl lg:text-3xl font-bold;
+  }
+
+  .heading-md {
+    @apply text-lg md:text-xl lg:text-2xl font-semibold;
+  }
+
+  /* Mobile-optimized touch targets */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px] flex items-center justify-center;
+  }
+
+  .btn-mobile {
+    @apply px-4 py-3 md:px-6 md:py-2;
+  }
+
+  /* Card Density Settings */
+  .density-compact .article-card {
+    @apply p-3 space-y-2;
+  }
+
+  .density-comfortable .article-card {
+    @apply p-4 space-y-3;
+  }
+
+  .density-spacious .article-card {
+    @apply p-6 space-y-4;
+  }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accessibility - Focus Indicators */
+@layer base {
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply ring-2 ring-primary ring-offset-2 ring-offset-background outline-none;
+  }
+}
+
+/* Screen Reader Only (but focusable) */
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  @apply sr-only;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: 0 0% 0%;
+  }
+
+  .dark {
+    --border: 0 0% 100%;
+  }
+}
+
+/* =================================
+   CLASSIC LIGHT THEME OVERRIDES
+   ================================= 
+   When .dark class is removed, force proper light colors
+   on elements that use fixed dark-themed Tailwind classes
+*/
+
+/* Only apply when NOT in dark mode */
+:root:not(.dark) {
+  /* Base colors for light theme */
+  color-scheme: light;
+}
+
+/* Background overrides for light mode */
+html:not(.dark) body {
+  background: #f8fafc !important;
+  /* slate-50 */
+  color: #0f172a !important;
+  /* slate-900 */
+}
+
+html:not(.dark) .bg-slate-900,
+html:not(.dark) .bg-slate-900\/50,
+html:not(.dark) .bg-slate-900\/80,
+html:not(.dark) .bg-slate-900\/98 {
+  background-color: #ffffff !important;
+}
+
+html:not(.dark) .bg-slate-950,
+html:not(.dark) .bg-slate-950\/50,
+html:not(.dark) .bg-slate-950\/98 {
+  background-color: #f8fafc !important;
+}
+
+html:not(.dark) .bg-slate-800,
+html:not(.dark) .bg-slate-800\/50 {
+  background-color: #f1f5f9 !important;
+  /* slate-100 */
+}
+
+/* Text color overrides for light mode */
+html:not(.dark) .text-white {
+  color: #0f172a !important;
+  /* slate-900 */
+}
+
+html:not(.dark) .text-slate-300,
+html:not(.dark) .text-slate-400 {
+  color: #475569 !important;
+  /* slate-600 */
+}
+
+html:not(.dark) .text-slate-500 {
+  color: #64748b !important;
+  /* slate-500 */
+}
+
+/* Border overrides for light mode */
+html:not(.dark) .border-slate-700,
+html:not(.dark) .border-slate-800 {
+  border-color: #e2e8f0 !important;
+  /* slate-200 */
+}
+
+/* Header and navigation for light mode */
+html:not(.dark) header {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Cards and panels for light mode */
+html:not(.dark) .rounded-xl,
+html:not(.dark) .rounded-2xl {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Gradient text fix for light mode */
+html:not(.dark) .from-white {
+  --tw-gradient-from: #0f172a !important;
+}
+
+html:not(.dark) .to-slate-400 {
+  --tw-gradient-to: #475569 !important;
+}
+
+/* Modal/overlay backgrounds for light mode */
+html:not(.dark) .bg-black\/70,
+html:not(.dark) .bg-black\/50 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Input fields for light mode */
+html:not(.dark) input,
+html:not(.dark) textarea,
+html:not(.dark) select {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Sidebar for light mode */
+html:not(.dark) aside {
+  background-color: rgba(248, 250, 252, 0.98) !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Keep primary colors visible in light mode */
+html:not(.dark) .text-primary {
+  color: hsl(180, 100%, 35%) !important;
+  /* Darker cyan for better contrast */
+}
+
+html:not(.dark) .bg-primary\/10 {
+  background-color: rgba(0, 180, 180, 0.1) !important;
+}
+
+html:not(.dark) .border-primary\/50 {
+  border-color: rgba(0, 180, 180, 0.5) !important;
+}
+
+/* Override gradient backgrounds for light mode */
+html:not(.dark) .from-slate-900,
+html:not(.dark) .from-slate-950,
+html:not(.dark) [class*="from-slate-9"] {
+  --tw-gradient-from: #f8fafc !important;
+}
+
+html:not(.dark) .to-slate-900,
+html:not(.dark) .to-slate-950,
+html:not(.dark) .to-slate-800,
+html:not(.dark) [class*="to-slate-9"],
+html:not(.dark) [class*="to-slate-8"] {
+  --tw-gradient-to: #ffffff !important;
+}
+
+html:not(.dark) .via-slate-900,
+html:not(.dark) .via-slate-950 {
+  --tw-gradient-via: #f1f5f9 !important;
+}
+
+/* Force white background on main content areas */
+html:not(.dark) main,
+html:not(.dark) section,
+html:not(.dark) .container {
+  background-color: transparent !important;
+}
+
+/* Full page background override */
+html:not(.dark) .min-h-screen,
+html:not(.dark) [class*="min-h-"] {
+  background-color: #f8fafc !important;
+}
+
+/* Gradient overlays for light mode */
+html:not(.dark) .bg-gradient-to-b,
+html:not(.dark) .bg-gradient-to-t,
+html:not(.dark) .bg-gradient-to-r,
+html:not(.dark) .bg-gradient-to-l,
+html:not(.dark) .bg-gradient-to-br,
+html:not(.dark) .bg-gradient-to-bl {
+  background-image: none !important;
+  background-color: #f8fafc !important;
+}
+
+/* Text gradient for hero titles */
+html:not(.dark) .bg-clip-text {
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: #0f172a !important;
+  background-image: linear-gradient(to right, #0f172a, #334155) !important;
+}
+
+/* Icon colors for light mode */
+html:not(.dark) .text-slate-600,
+html:not(.dark) .text-slate-700 {
+  color: #334155 !important;
+}
+
+/* Notification dropdown and article titles in light mode */
+html:not(.dark) h1,
+html:not(.dark) h2,
+html:not(.dark) h3,
+html:not(.dark) h4,
+html:not(.dark) h5,
+html:not(.dark) h6 {
+  color: #0f172a !important;
+}
+
+/* Links and article titles in dropdowns */
+html:not(.dark) a {
+  color: #1e293b !important;
+}
+
+html:not(.dark) a:hover {
+  color: #0f172a !important;
+}
+
+/* Keep primary links colored */
+html:not(.dark) a.text-primary,
+html:not(.dark) .text-primary a {
+  color: hsl(180, 100%, 35%) !important;
+}
+
+/* Dropdown panel backgrounds */
+html:not(.dark) [role="menu"],
+html:not(.dark) [data-radix-popper-content-wrapper] div,
+html:not(.dark) .absolute[class*="rounded"] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Button text in light mode */
+html:not(.dark) button:not(.bg-primary):not(.bg-gradient-to-r) {
+  color: #1e293b !important;
+}
+
+/* Notification dropdown specific fixes for light mode */
+html:not(.dark) .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html:not(.dark) .text-slate-100 {
+  color: #0f172a !important;
+}
+
+/* Dropdown panel specific background override */
+html:not(.dark) .shadow-2xl.shadow-black\/50 {
+  background-color: #ffffff !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Ensure span and p text is dark in light mode */
+html:not(.dark) p,
+html:not(.dark) span {
+  color: inherit;
+}
+
+html:not(.dark) .font-medium {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .font-semibold {
+  color: #0f172a !important;
+}
+
+/* About page specific light mode overrides */
+html:not(.dark) .bg-slate-800\/80,
+html:not(.dark) .bg-slate-800\/50,
+html:not(.dark) .bg-slate-800\/30 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html:not(.dark) .backdrop-blur-sm {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+html:not(.dark) .border-slate-700 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Remove blur effects that look bad on light */
+html:not(.dark) .blur-xl,
+html:not(.dark) .blur-2xl,
+html:not(.dark) .blur-3xl {
+  opacity: 0.1 !important;
+}
+
+/* Text colors in cards */
+html:not(.dark) .text-slate-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Keep colored text visible */
+html:not(.dark) .text-cyan-400,
+html:not(.dark) .text-purple-400,
+html:not(.dark) .text-pink-400,
+html:not(.dark) .text-emerald-400,
+html:not(.dark) .text-amber-400 {
+  filter: brightness(0.85) !important;
+}
+
+/* Card hover states */
+html:not(.dark) .hover\:border-purple-500\/50:hover {
+  border-color: rgba(168, 85, 247, 0.5) !important;
+}
+
+/* Full team card backgrounds */
+html:not(.dark) [class*="bg-slate-800"][class*="border"] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
